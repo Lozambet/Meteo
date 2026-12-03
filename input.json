@@ -1,0 +1,8 @@
+{
+    "latitude": 46.4683,
+    "longitude": 10.3711,
+    "timezone": "Europe/Rome",
+    "current": "temperature_2m,apparent_temperature,cloud_cover,is_day,weather_code",
+    "forecast_days" : 7,
+    "daily": ["temperature_2m_max","weather_code"]
+}
