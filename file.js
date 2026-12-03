@@ -79,7 +79,6 @@ search.addEventListener(('input'), () => {
   dict = Object.fromEntries(Object.entries(dict).sort(([, a], [, b]) => Number(b) - Number(a)))
   temp = Object.keys(dict).slice(0,5)
   let indici = temp.map((x) => lowwer.indexOf(x))
-  console.log(indici)
   temp = indici.map((x) => comuni[x])
   primo.textContent=temp[0]
   secondo.textContent=temp[1]
@@ -95,11 +94,11 @@ search.addEventListener(('blur'), () => {
   tendina.classList.add('hide')
   })
 
-async function send_python(object){
-  const response = await fetch('http://127.0.0.1:5000/', {
+async function send_python(object, port='http://127.0.0.1:5000/', contenttype='text/plain'){
+  const response = await fetch(port, {
     method:'post',
     headers: {
-      'content-Type':'text/plain'
+      'content-Type': contenttype
     },
     body: object
   })
@@ -107,4 +106,8 @@ async function send_python(object){
   return output
 }
 
-send_python('ciaooooo').then((r)=>console.log(r))
+const tendine = [primo, secondo, terzo, quarto, quinto]
+
+tendine.forEach((x)=>x.addEventListener('mousedown', () => {
+  send_python(x.textContent).then((x)=> console.log(x))
+}))

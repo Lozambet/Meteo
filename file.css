@@ -92,6 +92,7 @@ td,th,table{
 }
 #tendina>*:hover{
     background-color: rgb(116, 116, 116);
+    cursor: pointer;
 }
 .hide{
     display: none;

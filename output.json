@@ -1,7 +1,7 @@
 {
   "latitude": 46.46205,
   "longitude": 4.380799,
-  "generationtime_ms": 0.3237724304199219,
+  "generationtime_ms": 0.4563331604003906,
   "utc_offset_seconds": 3600,
   "timezone": "Europe/Rome",
   "timezone_abbreviation": "GMT+1",
@@ -16,11 +16,11 @@
     "weather_code": "wmo code"
   },
   "current": {
-    "time": "2026-12-03T18:30",
+    "time": "2026-12-03T18:45",
     "interval": 900,
-    "temperature_2m": 4.4,
-    "apparent_temperature": 1.8,
-    "cloud_cover": 48,
+    "temperature_2m": 4.8,
+    "apparent_temperature": 2.1,
+    "cloud_cover": 82,
     "is_day": 0,
     "weather_code": 2
   },
