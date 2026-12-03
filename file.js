@@ -67,10 +67,6 @@ time.textContent = data.current?.temperature_2m+' '+data.current_units?.temperat
 luogo.textContent = [data.location[0],data.location[1]].filter((x) => x != null).join(', ')
 logo_img.setAttribute('icon', weatherIcons[data.current?.weather_code])
 
-
-
-
-
 search.addEventListener(('input'), () => {
   let temp = [...comuni]
   temp = temp.map((x) => x.toLowerCase())
@@ -92,11 +88,23 @@ search.addEventListener(('input'), () => {
   quinto.textContent=temp[4]
 })
 
-
-
 search.addEventListener(('focus'), () => {
   tendina.classList.remove('hide')
   })
 search.addEventListener(('blur'), () => {
   tendina.classList.add('hide')
   })
+
+async function send_python(object){
+  const response = await fetch('http://127.0.0.1:5000/', {
+    method:'post',
+    headers: {
+      'content-Type':'text/plain'
+    },
+    body: object
+  })
+  const output = await response.text()
+  return output
+}
+
+send_python('ciaooooo').then((r)=>console.log(r))
